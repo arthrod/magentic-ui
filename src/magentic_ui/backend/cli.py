@@ -15,6 +15,7 @@ from .._docker import (
     build_browser_image,
     build_python_image,
 )
+from security import safe_command
 
 # Configure basic logging to show only errors
 logging.basicConfig(level=logging.ERROR)
@@ -326,7 +327,7 @@ def help():
 
     # Run the command with --help
     try:
-        subprocess.run([command, "--help"])
+        safe_command.run(subprocess.run, [command, "--help"])
     except FileNotFoundError:
         # Fallback if the command isn't found in PATH
         typer.echo(f"Error: Command '{command}' not found in PATH.")
