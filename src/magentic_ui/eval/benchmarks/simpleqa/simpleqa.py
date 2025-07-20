@@ -4,7 +4,6 @@ import ast
 import os
 import logging
 import pandas as pd
-import requests
 from ..baseqa import BaseQABenchmark
 from ...utils import get_id_for_str
 from ...models import (
@@ -17,6 +16,7 @@ from ...models import (
 from .prompts import EVALUATOR_INSTRUCTION
 from typing import Dict, List, Tuple, Any, Union, Optional
 from autogen_core.models import UserMessage, ChatCompletionClient
+from security import safe_requests
 
 
 class SimpleQABenchmark(BaseQABenchmark):
@@ -81,7 +81,7 @@ class SimpleQABenchmark(BaseQABenchmark):
 
         # download the dataset
         if not os.path.exists(self.file_path):
-            response = requests.get(self.DATASET_URL)
+            response = safe_requests.get(self.DATASET_URL)
             if response.status_code == 200:
                 with open(self.file_path, "wb") as f:
                     f.write(response.content)

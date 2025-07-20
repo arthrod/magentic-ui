@@ -1,11 +1,11 @@
 import hashlib
 import json
-import requests
 from typing import List, Dict, Any
+from security import safe_requests
 
 
 def download_file(url: str, filepath: str) -> None:
-    response = requests.get(url)
+    response = safe_requests.get(url)
     response.raise_for_status()
     with open(filepath, "wb") as file:
         file.write(response.content)

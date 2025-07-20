@@ -1,10 +1,10 @@
 import os
 import logging
-import requests
 import pandas as pd
 from typing import List, Union
 from ...benchmark import Benchmark
 from ...models import BaseTask, BaseCandidate, BaseEvalResult
+from security import safe_requests
 
 
 class WebGamesBenchmark(Benchmark):
@@ -85,7 +85,7 @@ class WebGamesBenchmark(Benchmark):
         """
         # Double check that the base website path is valid and is reachable
         try:
-            response = requests.get(self.base_website_path)
+            response = safe_requests.get(self.base_website_path)
             response.raise_for_status()
         except Exception as e:
             raise ValueError(

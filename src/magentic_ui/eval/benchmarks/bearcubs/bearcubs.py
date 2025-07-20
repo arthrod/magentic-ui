@@ -2,7 +2,6 @@ import os
 import json
 import logging
 import zipfile
-import requests
 from typing import List, Dict
 from ...benchmark import Benchmark
 from ...models import (
@@ -12,6 +11,7 @@ from ...models import (
     AllCandidateTypes,
     AllEvalResultTypes,
 )
+from security import safe_requests
 
 
 class BearcubsBenchmark(Benchmark):
@@ -47,7 +47,7 @@ class BearcubsBenchmark(Benchmark):
 
         # Download zip file
         logging.info(f"[Bearcubs] Downloading dataset from '{self.DATASET_URL}'...")
-        response = requests.get(self.DATASET_URL)
+        response = safe_requests.get(self.DATASET_URL)
         response.raise_for_status()
 
         # Save zip file
