@@ -4,13 +4,13 @@ import shutil
 import multiprocessing
 import time
 import json
-import random
 import datetime
 from typing import Optional, Union, List, Tuple, Callable
 from .benchmark import load_benchmark_class, Benchmark
 from .basesystem import load_system_class, BaseSystem
 from .models import AllCandidateTypes, AllEvalResultTypes
 import traceback
+import secrets
 
 
 # ----------------------------------------------------------------------
@@ -306,7 +306,7 @@ def run_benchmark_func(
     if subsample is not None and not (0 < subsample <= 1):
         raise ValueError("subsample must be in the range (0, 1].")
     if seed is not None:
-        random.seed(seed)
+        secrets.SystemRandom().seed(seed)
 
     # Validate reload_benchmark_per_task with parallel
     if reload_benchmark_per_task and parallel > 1:
@@ -364,7 +364,7 @@ def run_benchmark_func(
     )
 
     if subsample and 0 < subsample <= 1:
-        task_ids = random.sample(task_ids, int(len(task_ids) * subsample))
+        task_ids = secrets.SystemRandom().sample(task_ids, int(len(task_ids) * subsample))
 
     # Task preparation bundles all necessary data for parallel execution
     tasks_system_data = [
